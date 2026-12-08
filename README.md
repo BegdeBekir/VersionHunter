@@ -1,6 +1,6 @@
 # VersionHunter
 
-[![CI](https://github.com/BegdeBekir/VersionHunter/actions/workflows/ci.yml/badge.svg)](https://github.com/BegdeBekir/VersionHunter/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.9%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+[![CI](https://github.com/BegdeBekir/VersionHunter/actions/workflows/ci.yml/badge.svg)](https://github.com/BegdeBekir/VersionHunter/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 
 **Find end-of-life software and versions with known critical CVEs from service banners — Apache, nginx, IIS, OpenSSH, OpenSSL, PHP, Tomcat, databases and more.**
 
@@ -34,7 +34,7 @@ re-evaluates the tables for a future date, useful for upgrade planning.
 
 ## Install
 
-Python 3.9 or newer.
+Python 3.10 or newer.
 
 ```bash
 pip install git+https://github.com/BegdeBekir/VersionHunter
