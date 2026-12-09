@@ -78,7 +78,8 @@ PRODUCTS = [
         Vuln("CVE-2024-38476", "critical", "Backend response headers lead to SSRF / local script execution", (("2.4.0", "2.4.60"),)),
     )),
     Product("nginx", ("nginx",), eol_below="1.20", eol_below_date=D(2022, 5, 24), distro_backports=True, latest_hint="1.28 / 1.29", vulns=(
-        Vuln("CVE-2021-23017", "high", "DNS resolver off-by-one: memory corruption (when 'resolver' is configured)", (("0.6.18", "1.21.0"),)),
+        Vuln("CVE-2021-23017", "high", "DNS resolver off-by-one: memory corruption", (("0.6.18", "1.21.0"),),
+             "only when the 'resolver' directive is configured"),
     )),
     Product("Microsoft IIS", ("microsoft iis",), branches=(("5.", D(2010, 7, 13)), ("6.", D(2015, 7, 14)), ("7.0", D(2020, 1, 14)),
                                                          ("7.5", D(2020, 1, 14)), ("8.0", D(2023, 10, 10)), ("8.5", D(2023, 10, 10))), vulns=(
@@ -124,6 +125,43 @@ PRODUCTS = [
     Product("Webmin", ("miniserv", "webmin"), vulns=(
         Vuln("CVE-2019-15107", "critical", "Backdoored password_change.cgi: unauthenticated RCE", (("1.882", "1.930"),)),
     )),
+    Product("phpMyAdmin", ("phpmyadmin",), vulns=(
+        Vuln("CVE-2018-12613", "high", "index.php?target= local file inclusion (leads to RCE)", (("4.8.0", "4.8.2"),),
+             "needs a valid login"),
+        Vuln("CVE-2016-5734", "high", "preg_replace /e code execution in table search-and-replace", (("4.0.0", "4.0.10.16"),
+                                                                                                        ("4.4.0", "4.4.15.7"), ("4.6.0", "4.6.3")),
+             "needs a valid login and PHP below 5.4.7"),
+    )),
+    Product("Adminer", ("adminer",), vulns=(
+        Vuln("CVE-2021-21311", "high", "Server-side request forgery from the login form (elasticsearch / clickhouse drivers)",
+             (("4.0.0", "4.7.9"),)),
+    )),
+    Product("Zabbix", ("zabbix",), vulns=(
+        Vuln("CVE-2022-23131", "critical", "SAML SSO session forgery: authentication bypass as Admin", (("5.4.0", "5.4.9"),),
+             "only when SAML SSO is enabled"),
+    )),
+    Product("Cacti", ("cacti",), vulns=(
+        Vuln("CVE-2022-46169", "critical", "remote_agent.php authentication bypass and command injection", (("", "1.2.23"),),
+             "needs a device with a 'Script / Command' poller item"),
+        Vuln("CVE-2025-24367", "high", "Graph template arbitrary file write: authenticated RCE", (("", "1.2.29"),), "needs a valid login"),
+    )),
+    Product("Atlassian Confluence", ("confluence",), vulns=(
+        Vuln("CVE-2022-26134", "critical", "OGNL injection: unauthenticated remote code execution",
+             (("", "7.4.17"), ("7.5", "7.13.7"), ("7.14", "7.14.3"), ("7.15", "7.15.2"), ("7.16", "7.16.4"), ("7.17", "7.17.4"),
+              ("7.18", "7.18.1"))),
+        Vuln("CVE-2021-26084", "critical", "Webwork OGNL injection: unauthenticated remote code execution",
+             (("", "6.13.23"), ("6.14", "7.4.11"), ("7.5", "7.11.6"), ("7.12", "7.12.5"))),
+        Vuln("CVE-2023-22515", "critical", "Broken access control: create administrator accounts", (("8.0.0", "8.3.3"), ("8.4.0", "8.4.3"),
+                                                                                                    ("8.5.0", "8.5.2"))),
+        Vuln("CVE-2023-22527", "critical", "Template injection: unauthenticated remote code execution", (("8.0.0", "8.5.4"),)),
+    )),
+    Product("ConnectWise ScreenConnect", ("screenconnect",), vulns=(
+        Vuln("CVE-2024-1709", "critical", "SetupWizard authentication bypass: create an administrator", (("", "23.9.8"),)),
+    )),
+    Product("MikroTik RouterOS", ("routeros", "mikrotik"), vulns=(
+        Vuln("CVE-2018-14847", "critical", "Winbox arbitrary file read: user database and passwords", (("", "6.42.1"),),
+             "exploited through Winbox (TCP 8291), not the web UI"),
+    )),
     Product("Redis", ("redis",), eol_below="6.2", eol_below_date=D(2022, 4, 30), vulns=(
         Vuln("CVE-2025-49844", "critical", "RediShell: Lua use-after-free, remote code execution (needs a session that can run Lua)",
              (("", "6.2.20"), ("7.0", "7.2.11"), ("7.4", "7.4.6"), ("8.0", "8.0.4"), ("8.2", "8.2.2"))),
@@ -149,6 +187,18 @@ PRODUCTS = [
         Vuln("CVE-2015-1427", "critical", "Groovy scripting sandbox escape: RCE", (("1.3.0", "1.3.8"), ("1.4.0", "1.4.3"))),
         Vuln("CVE-2014-3120", "critical", "Dynamic scripting enabled by default: RCE", (("", "1.2.0"),)),
     )),
+    Product("CouchDB", ("couchdb",), vulns=(
+        Vuln("CVE-2017-12635", "critical", "Duplicate 'roles' key in a user document: anyone can create an admin account",
+             (("", "1.7.0"), ("2.0", "2.1.1"))),
+        Vuln("CVE-2022-24706", "critical", "Default Erlang cookie 'monster': remote code execution", (("", "3.2.2"),),
+             "needs the Erlang distribution port (epmd 4369 + node port) reachable"),
+    )),
+    Product("Oracle Database", ("oracle database", "tnslsnr", "oracle tns"), branches=(
+        ("8.", D(2004, 12, 31)), ("9.", D(2010, 7, 31)), ("10.", D(2013, 7, 31)), ("11.", D(2020, 12, 31)), ("12.1", D(2022, 7, 31)),
+        ("12.2", D(2022, 3, 31)), ("18.", D(2021, 6, 30)), ("19.", D(2032, 12, 31))), vulns=(
+        Vuln("CVE-2012-1675", "high", "TNS Poison: remote listener registration, man-in-the-middle of database sessions",
+             (("", "11.2.0.4"),), "VALID_NODE_CHECKING_REGISTRATION not set (the default before 12c)"),
+    )),
     Product("Jenkins", ("jenkins",), vulns=(
         Vuln("CVE-2024-23897", "critical", "CLI args4j '@file' expansion: unauthenticated arbitrary file read (leads to RCE)",
              (("", "2.426.3"), ("2.427", "2.442"))),
@@ -160,10 +210,57 @@ PRODUCTS = [
     Product("Grafana", ("grafana",), vulns=(
         Vuln("CVE-2021-43798", "high", "Plugin path traversal: unauthenticated file read", (("8.0.0", "8.3.1"),)),
     )),
-    Product("ISC BIND", ("isc bind",), eol_below="9.18", eol_below_date=D(2023, 4, 30), distro_backports=True),
+    Product("Kibana", ("kibana",), eol_below="7.17", eol_below_date=D(2023, 8, 1), vulns=(
+        Vuln("CVE-2019-7609", "critical", "Timelion prototype pollution: remote code execution", (("", "5.6.15"), ("6.0", "6.6.1"))),
+        Vuln("CVE-2023-31415", "high", "Synthetics / Fleet: remote code execution by an authenticated user", (("8.0", "8.7.1"),),
+             "needs a Kibana account"),
+    )),
+    Product("TeamCity", ("teamcity",), vulns=(
+        Vuln("CVE-2023-42793", "critical", "Authentication bypass (/RPC2 token creation): unauthenticated RCE", (("", "2023.05.4"),)),
+        Vuln("CVE-2024-27198", "critical", "Alternative-path authentication bypass: unauthenticated admin, RCE", (("", "2023.11.4"),)),
+    )),
+    Product("Nexus Repository", ("nexus",), vulns=(
+        Vuln("CVE-2024-4956", "high", "Path traversal: unauthenticated arbitrary file read", (("3.0", "3.68.1"),)),
+        Vuln("CVE-2020-10199", "high", "EL injection: remote code execution by any authenticated user", (("3.0", "3.21.2"),),
+             "needs any account (anonymous counts when enabled)"),
+    )),
+    Product("ISC BIND", ("isc bind",),eol_below="9.18", eol_below_date=D(2023, 4, 30), distro_backports=True),
     Product("Boa", ("boa",), discontinued="Boa web server development stopped in 2005 (0.94.14rc21); embedded devices still ship it"),
-    Product("Oracle WebLogic", ("weblogic",)),
-    Product("WU-FTPD", ("wu-ftpd",), discontinued="WU-FTPD is unmaintained since 2004 and has several remote root bugs"),
+    Product("Oracle WebLogic", ("weblogic",), branches=(("10.3", D(2021, 12, 31)), ("12.1", D(2022, 12, 31))), vulns=(
+        Vuln("CVE-2020-14882", "critical", "Console authentication bypass (with CVE-2020-14883): unauthenticated RCE",
+             (("10.3.6", "14.1.2"),), "fixed by the October 2020 CPU; the patch level is not visible remotely"),
+        Vuln("CVE-2023-21839", "high", "T3 / IIOP JNDI lookup: unauthenticated RCE", (("12.2.1.3", "14.1.2"),),
+             "fixed by the January 2023 CPU; the patch level is not visible remotely"),
+    )),
+    Product("Apache ActiveMQ", ("activemq",), eol_below="5.17", eol_below_date=D(2024, 3, 31), vulns=(
+        Vuln("CVE-2023-46604", "critical", "OpenWire ClassInfo deserialization: unauthenticated RCE",
+             (("", "5.15.16"), ("5.16.0", "5.16.7"), ("5.17.0", "5.17.6"), ("5.18.0", "5.18.3"))),
+    )),
+    Product("Apache Solr", ("solr",), eol_below="8.11", eol_below_date=D(2022, 11, 1), vulns=(
+        Vuln("CVE-2019-17558", "critical", "Velocity template injection: RCE when the config API is reachable",
+             (("5.0.0", "8.4.0"),)),
+        Vuln("CVE-2019-0193", "high", "DataImportHandler dataConfig: RCE", (("", "8.2.0"),), "needs the DataImportHandler enabled on a core"),
+    )),
+    Product("Apache Flink", ("flink",), vulns=(
+        Vuln("CVE-2020-17519", "high", "REST API path traversal: unauthenticated file read", (("1.11.0", "1.11.3"),)),
+    )),
+    Product("ntpd", ("ntpd",), eol_below="4.2.8", eol_below_date=D(2014, 12, 19), distro_backports=True, latest_hint="4.2.8p18", vulns=(
+        Vuln("CVE-2014-9295", "critical", "Stack buffer overflows in crypto_recv / ctl_putdata / configure: remote code execution",
+             (("", "4.2.8"),)),
+        Vuln("CVE-2015-7871", "high", "Crypto-NAK: peer authentication bypass (time can be set by an attacker)", (("4.2.5p186", "4.2.8p4"),),
+             "needs symmetric (peer) associations"),
+        Vuln("CVE-2016-7434", "medium", "mrulist query NULL-pointer dereference: remote crash", (("4.2.7p22", "4.2.8p9"),)),
+    )),
+    Product("CUPS", ("cups",), distro_backports=True, latest_hint="2.4.x / 2.5", vulns=(
+        Vuln("CVE-2023-32360", "medium", "Missing authentication on CUPS-Get-Document: other users' print jobs can be fetched",
+             (("", "2.4.3"),), "default policy (no custom Limit for CUPS-Get-Document)"),
+        Vuln("CVE-2023-34241", "low", "Use-after-free in cupsdAcceptClient: remote crash", (("2.0.0", "2.4.6"),)),
+        Vuln("CVE-2023-4504", "medium", "libcups PostScript parsing heap overflow (raster / IPP documents)", (("", "2.4.7"),)),
+        Vuln("CVE-2025-58060", "high", "Authentication bypass when AuthType is not Basic (e.g. Negotiate): admin operations without credentials",
+             (("", "2.4.13"),), "a non-Basic AuthType configured in cupsd.conf"),
+        Vuln("CVE-2025-58364", "medium", "Unsafe IPP attribute deserialization: remote crash of cupsd and clients", (("", "2.4.13"),)),
+    )),
+    Product("WU-FTPD", ("wu-ftpd",),discontinued="WU-FTPD is unmaintained since 2004 and has several remote root bugs"),
 ]
 
 
@@ -171,6 +268,9 @@ def find_product(name: str) -> Optional[Product]:
     low = (name or "").lower()
     if not low:
         return None
+    for p in PRODUCTS:  # the exact product name wins over an alias that is a substring ("php" in "phpmyadmin")
+        if p.name.lower() == low:
+            return p
     for p in PRODUCTS:
         if any(a in low for a in p.aliases):
             return p
