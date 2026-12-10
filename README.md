@@ -4,6 +4,10 @@
 
 **Find end-of-life software and versions with known critical CVEs from service banners — Apache, nginx, IIS, OpenSSH, OpenSSL, PHP, Tomcat, databases and more.**
 
+![VersionHunter — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 Most internal findings are simply old software. VersionHunter takes the services PortProbe found (or fingerprints the
 targets itself), splits every banner into its products — `Apache/2.4.29 (Ubuntu) OpenSSL/1.0.2k PHP/7.2.24` is three —
 and checks each one against two curated tables: the vendor's end-of-support date for the branch, and a short list of

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1225" height="708" viewBox="0 0 1225 708" role="img" aria-label="versionhunter — network lab (Samba AD + services)">
+<rect width="1225" height="708" rx="10" fill="#0d1117"/>
+<rect width="1225" height="30" rx="10" fill="#161b22"/><rect y="20" width="1225" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="612" y="19" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">versionhunter — network lab (Samba AD + services)</text>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve" style="white-space:pre">
+<text x="20" y="62"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#e6edf3">versionhunter --from scan.json</tspan></text>
+<text x="20" y="89"><tspan fill="#79c0ff" font-weight="bold">HOST         PORT   PRODUCT               VERSION      STATUS       SUPPORT ENDS  KNOWN CVEs                                                    BACKP…</tspan></text>
+<text x="20" y="107"><tspan fill="#484f58">-----------  -----  --------------------  -----------  -----------  ------------  ------------------------------------------------------------  -----…</tspan></text>
+<text x="20" y="125"><tspan fill="#c9d1d9">10.77.0.20   80     Microsoft IIS         8.5          end-of-life  2023-10-10    MS15-034                                                      no</tspan></text>
+<text x="20" y="143"><tspan fill="#c9d1d9">10.77.0.20   8000   PHP                   7.2.24       end-of-life  2020-11-30    CVE-2024-4577                                                 yes</tspan></text>
+<text x="20" y="161"><tspan fill="#c9d1d9">10.77.0.30   6379   Redis                 6.0.20       end-of-life  2022-04-30    CVE-2025-49844                                                no</tspan></text>
+<text x="20" y="179"><tspan fill="#c9d1d9">10.77.0.41   80     nginx                 1.18.0       end-of-life  2022-05-24    CVE-2021-23017                                                no</tspan></text>
+<text x="20" y="197"><tspan fill="#c9d1d9">10.77.0.41   443    nginx                 1.18.0       end-of-life  2022-05-24    CVE-2021-23017                                                no</tspan></text>
+<text x="20" y="215"><tspan fill="#484f58" font-style="italic">… 14 more row(s)</tspan></text>
+<text x="20" y="251"><tspan fill="#79c0ff" font-weight="bold">SEVERITY  TARGET            FINDING</tspan></text>
+<text x="20" y="269"><tspan fill="#484f58">--------  ----------------  --------------------------------------------------------------------------------------------------------------</tspan></text>
+<text x="20" y="287"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.20:80     Microsoft IIS 8.5: HTTP.sys range header RCE / DoS (CVE-2015-1635) (MS15-034)</tspan></text>
+<text x="20" y="305"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.20:8000   Apache httpd 2.4.29: mod_lua multipart parser buffer overflow (CVE-2021-44790)</tspan></text>
+<text x="20" y="323"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.20:8000   Apache httpd 2.4.29: HTTP request smuggling with mod_proxy + RewriteRule (CVE-2023-25690)</tspan></text>
+<text x="20" y="341"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.20:8000   Apache httpd 2.4.29: Backend response headers lead to SSRF / local script execution (CVE-2024-38476)</tspan></text>
+<text x="20" y="359"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.20:8000   PHP 7.2.24: PHP-CGI argument injection on Windows (best-fit encoding) (CVE-2024-4577)</tspan></text>
+<text x="20" y="377"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.21:25     Exim 4.89: 'Return of the WIZard': remote command execution as root (CVE-2019-10149)</tspan></text>
+<text x="20" y="395"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.21:25     Exim 4.89: AUTH EXTERNAL out-of-bounds write: unauthenticated RCE (CVE-2023-42115)</tspan></text>
+<text x="20" y="413"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.21:8080   Jenkins 2.303.1: CLI args4j '@file' expansion: unauthenticated arbitrary file read (leads to RCE) (CVE-2024-2…</tspan></text>
+<text x="20" y="431"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.21:9080   Apache httpd 2.4.41: mod_lua multipart parser buffer overflow (CVE-2021-44790)</tspan></text>
+<text x="20" y="449"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.21:9080   Apache httpd 2.4.41: HTTP request smuggling with mod_proxy + RewriteRule (CVE-2023-25690)</tspan></text>
+<text x="20" y="467"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.21:9080   Apache httpd 2.4.41: Backend response headers lead to SSRF / local script execution (CVE-2024-38476)</tspan></text>
+<text x="20" y="485"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.30:6379   Redis 6.0.20: RediShell: Lua use-after-free, remote code execution (needs a session that can run Lua) (CVE-20…</tspan></text>
+<text x="20" y="503"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.40:80     Apache httpd 2.4.49: Path traversal and RCE (mod_cgi) in 2.4.49 (CVE-2021-41773)</tspan></text>
+<text x="20" y="521"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.40:80     Apache httpd 2.4.49: Path traversal and RCE, incomplete fix of CVE-2021-41773 (CVE-2021-42013)</tspan></text>
+<text x="20" y="539"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.40:80     Apache httpd 2.4.49: mod_lua multipart parser buffer overflow (CVE-2021-44790)</tspan></text>
+<text x="20" y="557"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.40:80     Apache httpd 2.4.49: HTTP request smuggling with mod_proxy + RewriteRule (CVE-2023-25690)</tspan></text>
+<text x="20" y="575"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.40:80     Apache httpd 2.4.49: Backend response headers lead to SSRF / local script execution (CVE-2024-38476)</tspan></text>
+<text x="20" y="593"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.100:22    OpenSSH 8.8: regreSSHion: unauthenticated RCE as root (signal handler race in sshd) (CVE-2024-6387)</tspan></text>
+<text x="20" y="611"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.41:80     nginx 1.18.0: DNS resolver off-by-one: memory corruption (CVE-2021-23017)</tspan></text>
+<text x="20" y="629"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.41:443    nginx 1.18.0: DNS resolver off-by-one: memory corruption (CVE-2021-23017)</tspan></text>
+<text x="20" y="647"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.50:22     OpenSSH 9.6p1: regreSSHion: unauthenticated RCE as root (signal handler race in sshd) (CVE-2024-6387)</tspan></text>
+<text x="20" y="665"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.60:22     OpenSSH 9.6p1: regreSSHion: unauthenticated RCE as root (signal handler race in sshd) (CVE-2024-6387)</tspan></text>
+<text x="20" y="683"><tspan fill="#484f58" font-style="italic">… 11 more finding(s)</tspan></text>
+</g>
+</svg>
